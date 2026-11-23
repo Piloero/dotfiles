@@ -7,12 +7,12 @@
 let
   stablePackages = with pkgs; [
     jetbrains.idea
-    jetbrains.rust-rover
-    jetbrains.datagrip
+    # jetbrains.rust-rover
+    # jetbrains.datagrip
   ];
 
   unstablePackages = with pkgs-unstable; [
-    jetbrains.clion
+    # jetbrains.clion
   ];
 in
 {
