@@ -13,7 +13,7 @@
 
     teamspeak6-client
 
-    atlauncher
+    # atlauncher
     prismlauncher
 
     xclicker

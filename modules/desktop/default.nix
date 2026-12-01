@@ -40,8 +40,8 @@ let
 
     gcolor3
 
-    pgadmin4-desktopmode
-    pgadmin4
+    # pgadmin4-desktopmode
+    # pgadmin4
   ];
 in
 {
