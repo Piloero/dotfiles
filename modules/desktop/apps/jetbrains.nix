@@ -6,7 +6,7 @@
 }:
 let
   stablePackages = with pkgs; [
-    jetbrains.idea
+    intellij-idea
     # jetbrains.rust-rover
     # jetbrains.datagrip
   ];
