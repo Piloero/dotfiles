@@ -43,12 +43,6 @@
     git # TODO move to own file with config
     gh
     # pkgs-unstable.gitbutler
-
-    # AI tools
-    pkgs-unstable.codex
-    pkgs-unstable.antigravity-acp
-    pkgs-unstable.antigravity-cli
-    pkgs-unstable.t3code
   ];
 
   programs.direnv = {

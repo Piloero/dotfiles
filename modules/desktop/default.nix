@@ -50,6 +50,7 @@ in
     ./keyboard.nix
     ./x11-desktop-env.nix
     # APPS
+    ./apps/ai_tools.nix
     ./apps/jetbrains.nix
     # ./apps/kanata.nix
     ./apps/sync_files.nix

@@ -53,6 +53,10 @@
     {
       formatter.${system} = pkgs-stable.nixfmt;
 
+      packages.${system} = {
+        t3code = pkgs-unstable.callPackage ./packages/t3code.nix { };
+      };
+
       nixosConfigurations = {
         pluto      = mkSystem "pluto";
         uranus     = mkSystem "uranus";
