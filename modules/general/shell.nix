@@ -57,6 +57,8 @@
     fastfetch
 
     tabiew
+
+    just
   ];
 
   # programs.zoxide = {
