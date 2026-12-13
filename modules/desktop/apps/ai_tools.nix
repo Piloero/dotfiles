@@ -14,8 +14,13 @@ in
     ./t3code.nix
   ];
 
+  environment.etc."codex/config.toml".text = ''
+    [features]
+    daemon_auto_start = false
+  '';
+
   environment.systemPackages = [
-    pkgs-unstable.codex
+    (pkgs-unstable.callPackage ../../../packages/codex.nix { })
     pkgs-unstable.antigravity-acp
     antigravity-cli
   ];

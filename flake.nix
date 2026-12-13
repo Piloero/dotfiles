@@ -54,6 +54,7 @@
       formatter.${system} = pkgs-stable.nixfmt;
 
       packages.${system} = {
+        codex = pkgs-unstable.callPackage ./packages/codex.nix { };
         t3code = pkgs-unstable.callPackage ./packages/t3code.nix { };
       };
 

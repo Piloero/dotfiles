@@ -22,10 +22,11 @@
   python3,
   rustPlatform,
   stdenv,
+  vulkan-loader,
 }:
 
 let
-  version = "0.1.15";
+  version = "0.1.16";
   appName = "T3 Code (Beta)";
   electron = electron_44;
   nodejs = nodejs_26;
@@ -36,7 +37,7 @@ let
     owner = "pingdotgg";
     repo = "t3code";
     tag = "v${version}";
-    hash = "sha256-Xuey54cYbOaXg3RCbqgC+3+DKx/f56zhJ5CGxtPRR+I=";
+    hash = "sha256-g7iwYrCBnxcIZ/oOC7JmHyY3Z32dVq6R5j0+1MJtw8M=";
   };
 
   resourceMonitor = rustPlatform.buildRustPackage {
@@ -45,6 +46,14 @@ let
     sourceRoot = "${src.name}/native/resource-monitor";
     cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
     meta.mainProgram = "t3-resource-monitor";
+  };
+
+  hyprlandSnapShot = rustPlatform.buildRustPackage {
+    pname = "t3code-hyprland-snap-shot";
+    inherit version src;
+    sourceRoot = "${src.name}/native/hyprland-snap-shot";
+    cargoHash = "sha256-oki1DAzUJ/8YIFhaJlw2wOukiQMcAaexdJqxDcFXFW4=";
+    meta.mainProgram = "t3-hyprland-snap-shot";
   };
 
   wrapperArgs = [
@@ -106,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     fetcherVersion = 5;
-    hash = "sha256-lBATfzPI5f/e/SMxxrvduwujDsrkAiJpZXd9LsOHuQQ=";
+    hash = "sha256-BOXiyB77KQ1Yp7/v5T50ptvXt66pxukpJD49RAS7X/k=";
   };
 
   preBuild = ''
@@ -146,6 +155,8 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm755 \
       native/browser-secret/build/${stdenv.hostPlatform.node.arch}/t3-browser-secret \
       "$out"/libexec/t3code/apps/desktop/prod-resources/browser-secret/t3-browser-secret
+    install -Dm755 ${lib.getExe hyprlandSnapShot} \
+      "$out"/libexec/t3code/native/hyprland-snap-shot/target/release/t3-hyprland-snap-shot
 
     find "$out"/libexec/t3code -xtype l -delete
 
@@ -155,6 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     makeWrapper ${lib.getExe electron} "$out"/bin/t3code-desktop \
       --add-flags "$out"/libexec/t3code/apps/desktop \
+      --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop" \
       --inherit-argv0 \
       ${lib.escapeShellArgs wrapperArgs}
 
@@ -174,8 +186,15 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postFixup = ''
-    for module in "$out"/libexec/t3code/node_modules/.pnpm/node-pty@*/node_modules/node-pty/prebuilds/linux-${stdenv.hostPlatform.node.arch}/pty.node; do
+    for module in \
+      "$out"/libexec/t3code/node_modules/.pnpm/node-pty@*/node_modules/node-pty/prebuilds/linux-${stdenv.hostPlatform.node.arch}/pty.node \
+      "$out"/libexec/t3code/node_modules/.pnpm/@koromix+koffi-linux-${stdenv.hostPlatform.node.arch}@*/node_modules/@koromix/koffi-linux-${stdenv.hostPlatform.node.arch}/linux_${stdenv.hostPlatform.node.arch}/koffi.node \
+      "$out"/libexec/t3code/node_modules/.pnpm/onnxruntime-node@*/node_modules/onnxruntime-node/bin/napi-v6/linux/${stdenv.hostPlatform.node.arch}/{onnxruntime_binding.node,libonnxruntime.so.*} \
+      "$out"/libexec/t3code/node_modules/.pnpm/@transcribe-cpp+linux-${stdenv.hostPlatform.node.arch}-*@*/node_modules/@transcribe-cpp/linux-${stdenv.hostPlatform.node.arch}-*/*.so*; do
       patchelf --add-rpath ${lib.makeLibraryPath [ stdenv.cc.cc.lib ]} "$module"
+    done
+    for module in "$out"/libexec/t3code/node_modules/.pnpm/@transcribe-cpp+linux-${stdenv.hostPlatform.node.arch}-*@*/node_modules/@transcribe-cpp/linux-${stdenv.hostPlatform.node.arch}-*/libggml-vulkan.so; do
+      patchelf --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]} "$module"
     done
   '';
 
@@ -189,6 +208,7 @@ stdenv.mkDerivation (finalAttrs: {
       icon = "t3code";
       startupWMClass = "t3code";
       categories = [ "Development" ];
+      mimeTypes = [ "x-scheme-handler/t3code" ];
     })
   ];
 
