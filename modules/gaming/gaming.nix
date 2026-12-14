@@ -11,7 +11,7 @@
     vesktop
     discord-ptb
 
-    teamspeak6-client
+    # teamspeak6-client
 
     # atlauncher
     prismlauncher
