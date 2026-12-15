@@ -7,7 +7,6 @@
 let
   stablePackages = with pkgs; [
     # FilenIO
-    filen-desktop
     filen-cli
   ];
 
@@ -15,6 +14,8 @@ let
     # MEGA
     megasync
     megacmd
+    # Filen 3.0.53 calls app.isUnityRunning(), missing in Electron 45.
+    (filen-desktop.override { electron = electron_43; })
   ];
 in
 {
