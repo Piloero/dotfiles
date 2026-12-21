@@ -11,6 +11,12 @@
 
     # NUR 
     nur.url = "github:nix-community/NUR";
+
+    # lxask
+    lxask = {
+      url = "github:arxhr007/lxask";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -20,6 +26,7 @@
       nixpkgs-unstable,
       nixos-wsl,
       nur,
+      lxask,
     }@inputs:
     let
       system = "x86_64-linux";

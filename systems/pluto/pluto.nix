@@ -6,6 +6,8 @@
   config,
   pkgs,
   pkgs-unstable,
+  inputs,
+  system,
   ...
 }:
 
@@ -108,6 +110,10 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
+
+  environment.systemPackages = [
+    inputs.lxask.packages.${system}.default
+  ];
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
