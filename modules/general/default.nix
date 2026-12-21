@@ -7,11 +7,8 @@
 }:
 {
   imports = [
-    ./programming_languages/default.nix
-    ./tools.nix
-    ./docker.nix
+    ./tools/default.nix
     ./fonts.nix
-    ./vim.nix
     ./shell.nix
     ./networking.nix
   ];

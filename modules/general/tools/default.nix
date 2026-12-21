@@ -6,6 +6,13 @@
 }:
 
 {
+  imports = [
+    ./docker.nix
+    ./lxask.nix
+    ./vim.nix
+    # ./python.nix
+  ];
+
   environment.systemPackages = with pkgs; [
     ### --------------- ###
     ###       GUI       ###
