@@ -129,6 +129,7 @@
       "networkmanager"
       "wheel"
       "docker"
+      "wireshark"
     ];
     packages = with pkgs; [ ];
     useDefaultShell = true;

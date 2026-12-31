@@ -17,7 +17,6 @@
     ### --------------- ###
     ###       GUI       ###
     ### --------------- ###
-    wireshark
     copyq
     postman
 
@@ -32,6 +31,8 @@
 
     dmidecode
     netdata
+
+    zip
 
     # btop
     btop-cuda
@@ -56,5 +57,10 @@
     enable = true;
     enableBashIntegration = true;
     enableZshIntegration = true;
+  };
+
+  programs.wireshark = {
+    enable = true;
+    package = pkgs.wireshark;
   };
 }

@@ -96,6 +96,7 @@
       "networkmanager"
       "wheel"
       "docker"
+      "wireshark"
     ];
     packages = with pkgs; [ ];
   };
