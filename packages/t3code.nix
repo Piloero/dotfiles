@@ -26,7 +26,7 @@
 }:
 
 let
-  version = "0.1.16";
+  version = "0.1.18";
   appName = "T3 Code (Beta)";
   electron = electron_44;
   nodejs = nodejs_26;
@@ -37,7 +37,7 @@ let
     owner = "pingdotgg";
     repo = "t3code";
     tag = "v${version}";
-    hash = "sha256-g7iwYrCBnxcIZ/oOC7JmHyY3Z32dVq6R5j0+1MJtw8M=";
+    hash = "sha256-XZCFcfX3hXEYxmWjqo+18tLf/pGuvkUye1K8WXK9L04=";
   };
 
   resourceMonitor = rustPlatform.buildRustPackage {
@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     fetcherVersion = 5;
-    hash = "sha256-BOXiyB77KQ1Yp7/v5T50ptvXt66pxukpJD49RAS7X/k=";
+    hash = "sha256-17nEz52MVS4lZkP5sPaOuLJAxJvj8AUhn0M5lm3eUZA=";
   };
 
   preBuild = ''
